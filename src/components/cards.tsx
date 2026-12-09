@@ -141,66 +141,56 @@ export function StoreLogo({
 
 /**
  * Store box — homepage "Popular Stores" and the /stores page share this exact component:
- * logo, name, cashback line, real deal count and a Shop Now button, in AwnPay deep green + gold.
- * The cashback line shows a % only when the store has a real commission (member gets half);
- * otherwise it says cashback is per deal / deals are coming — never an invented number.
+ * plain white card, logo + name, one short cashback line and a full-width orange Shop Now
+ * button, matching the awnpay.com reference. The cashback line shows a % only when the store
+ * has a real commission (member gets half); a store with no deals shows "No deals yet" and
+ * no Shop Now button — never an invented number.
  */
 export function StoreBox({ store, t, f }: { store: StoreRow; t: Dict; f: Formatters }) {
   const href = `/stores/${store.slug}`;
   const commission = store.commissionPercent;
+  const hasDeals = store.dealCount > 0;
   return (
     <article
       data-store-box={store.slug}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.05)] transition hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-lg"
+      className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.06),0_8px_24px_rgba(16,24,40,0.06)] transition hover:-translate-y-0.5 hover:shadow-lg"
     >
-      <div aria-hidden className="h-1 bg-linear-to-r from-awn-800 via-awn-600 to-gold-500" />
-      <div className="bg-linear-to-br from-awn-50 via-white to-gold-50 px-4 pt-4 pb-3">
-        <Link href={href} tabIndex={-1} aria-hidden className="flex h-16 items-center justify-center rounded-xl bg-white px-4 shadow-sm ring-1 ring-slate-200">
-          {store.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={store.logoUrl} alt={t.stores.logoAlt(store.name)} className="max-h-10 w-auto max-w-full object-contain" decoding="async" data-store-logo />
-          ) : (
-            <StoreAvatar name={store.name} color={store.brandColor} />
-          )}
-        </Link>
-      </div>
-      <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="truncate text-base font-bold text-slate-900">
+      <div className="flex items-center gap-3">
+        {store.logoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={store.logoUrl} alt={t.stores.logoAlt(store.name)} className="h-10 w-auto max-w-24 shrink-0 object-contain" decoding="async" data-store-logo />
+        ) : (
+          <StoreAvatar name={store.name} color={store.brandColor} size="sm" />
+        )}
+        <div className="min-w-0">
+          <h3 className="truncate text-base leading-snug font-bold text-slate-900">
             <Link href={href} className="hover:text-awn-700">
               {store.name}
             </Link>
           </h3>
-          <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600" data-deal-count={store.dealCount}>
-            {f.count(store.dealCount, t.stores.dealsCount)}
-          </span>
+          <p className="truncate text-xs text-slate-500">{hostOf(store.websiteUrl)}</p>
         </div>
-        <p className="truncate text-xs text-slate-500">{hostOf(store.websiteUrl)}</p>
-        <div className="mt-3 flex min-h-12 items-center rounded-xl bg-awn-50 px-3 py-2 ring-1 ring-awn-100 ring-inset">
-          {commission !== null ? (
-            <p className="flex items-center gap-2" title={t.stores.rateTitle(f.pct(commission))} data-cashback-line="rate">
-              <span className="rounded-lg bg-gold-500 px-2 py-0.5 text-base leading-snug font-extrabold text-awn-950" data-cashback-rate={commission * MEMBER_SHARE}>
-                {f.pct(commission * MEMBER_SHARE)}
-              </span>
-              <span className="text-sm font-semibold text-awn-800">{t.stores.cashbackWord}</span>
-            </p>
-          ) : (
-            <p className="flex items-center gap-2 text-sm font-semibold text-awn-800" data-cashback-line="per-deal">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-gold-600" aria-hidden>
-                <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
-                <circle cx="7.5" cy="7.5" r="1.5" />
-              </svg>
-              {store.dealCount > 0 ? t.stores.perDeal : t.stores.comingSoon}
-            </p>
-          )}
-        </div>
-        <Link href={href} className="btn mt-4 w-full bg-awn-700 text-white shadow-sm hover:bg-awn-800 focus-visible:ring-awn-600" data-shop-now>
-          {t.stores.shopNow}
-          <span aria-hidden className="text-gold-300 transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
-        </Link>
       </div>
+      {hasDeals && commission !== null ? (
+        <p className="mt-3 text-sm leading-snug font-semibold text-slate-800" data-cashback-line="rate">
+          {t.stores.shopLine(store.name, f.pct(commission * MEMBER_SHARE))}
+        </p>
+      ) : hasDeals ? (
+        <p className="mt-3 text-sm leading-snug font-semibold text-slate-800" data-cashback-line="per-deal">
+          {t.stores.perDeal}
+        </p>
+      ) : (
+        <p className="mt-3 text-sm leading-snug font-semibold text-slate-500" data-cashback-line="none">
+          {t.stores.noDeals}
+        </p>
+      )}
+      {hasDeals ? (
+        <div className="mt-auto pt-4">
+          <Link href={href} className="btn w-full bg-orange-500 text-white shadow-sm hover:bg-orange-600 focus-visible:ring-orange-500" data-shop-now>
+            {t.stores.shopNow}
+          </Link>
+        </div>
+      ) : null}
     </article>
   );
 }

@@ -319,30 +319,8 @@ export default async function HomePage() {
 
       {/* Partner stores (FabriLife + Daraz) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="popular-stores" data-section="popular-stores">
+        <SectionHeading id="popular-stores" title={t.stores.popularTitle} href="/stores" linkLabel={t.stores.viewAll} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-awn-800 to-awn-950 p-6 text-white sm:col-span-2">
-            <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-gold-500/20 blur-2xl" />
-            <div className="relative">
-              <p className="text-xs font-bold tracking-[0.2em] text-gold-300 uppercase">{t.home.partnersEyebrow}</p>
-              <h2 id="popular-stores" className="mt-2 text-2xl font-extrabold tracking-tight">
-                {t.stores.popularTitle}
-              </h2>
-              <p className="mt-2 max-w-md text-sm text-awn-100">{t.stores.popularSubtitle}</p>
-              <ul className="mt-4 space-y-2 text-sm text-awn-50/90">
-                {[t.how.rule1, t.how.rule2].map((rule) => (
-                  <li key={rule} className="flex gap-2">
-                    <span aria-hidden className="font-bold text-gold-400">
-                      ✓
-                    </span>
-                    {rule}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Link href="/stores" className="btn btn-gold relative mt-5 self-start">
-              {t.stores.viewAll}
-            </Link>
-          </div>
           {storesList.map((store) => (
             <StoreBox key={store.id} store={store} t={t} f={f} />
           ))}
