@@ -30,7 +30,7 @@ export function ScrollRow({ children, prevLabel, nextLabel }: { children: ReactN
   }
 
   const arrow =
-    "absolute top-[38%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-awn-800 shadow-lg ring-1 ring-slate-200 transition hover:bg-awn-700 hover:text-white md:flex";
+    "absolute top-[38%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-brand-800 shadow-lg ring-1 ring-slate-200 transition hover:bg-brand-500 hover:text-white md:flex";
 
   return (
     <div className="relative">

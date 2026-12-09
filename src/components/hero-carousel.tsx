@@ -35,7 +35,7 @@ export function HeroCarousel({ slides, labels }: { slides: ReactNode[]; labels: 
   }, [index, count, stopped, hold, reducedMotion]);
 
   const arrow =
-    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-awn-800 shadow-lg ring-1 ring-black/5 transition hover:bg-white sm:flex";
+    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-800 shadow-lg ring-1 ring-black/5 transition hover:bg-white sm:flex";
 
   return (
     <section
@@ -97,7 +97,7 @@ export function HeroCarousel({ slides, labels }: { slides: ReactNode[]; labels: 
                 onClick={() => go(i)}
                 aria-label={labels.goTo[i]}
                 aria-current={i === index ? "true" : undefined}
-                className={`h-2.5 rounded-full ring-1 ring-black/10 transition-all ${i === index ? "w-7 bg-gold-400" : "w-2.5 bg-white/80 hover:bg-white"}`}
+                className={`h-2.5 rounded-full ring-1 ring-black/10 transition-all ${i === index ? "w-7 bg-brand-500" : "w-2.5 bg-white/80 hover:bg-white"}`}
               />
             ))}
             <button

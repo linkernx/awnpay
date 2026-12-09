@@ -35,28 +35,28 @@ export async function SiteHeader() {
   const balance = f.taka(wallet?.available ?? 0);
   const totalDeals = categories.reduce((sum, c) => sum + c.count, 0);
   const searchLabels: SearchLabels = { label: t.header.searchLabel, placeholder: t.header.searchPlaceholder, button: t.header.searchButton };
-  const navItem = "inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium text-slate-700 transition hover:bg-awn-50 hover:text-awn-800";
+  const navItem = "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-slate-700 transition hover:bg-brand-50 hover:text-brand-800";
 
   return (
     <>
-      <div className="hidden bg-awn-900 text-xs text-awn-100 md:block">
+      <div className="hidden bg-lavender text-xs font-medium text-[#4a3a6b] md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <p className="truncate">{t.header.strip(f.taka(MIN_WITHDRAWAL))}</p>
           <nav aria-label={t.header.helpNav} className="flex shrink-0 items-center gap-5">
-            <Link href="/how-it-works" className="transition hover:text-gold-300">
+            <Link href="/how-it-works" className="transition hover:text-brand-600">
               {t.nav.how}
             </Link>
-            <Link href="/dashboard/proofs" className="transition hover:text-gold-300">
+            <Link href="/dashboard/proofs" className="transition hover:text-brand-600">
               {t.dash.submitProofCta}
             </Link>
-            <Link href="/dashboard/withdraw" className="transition hover:text-gold-300">
+            <Link href="/dashboard/withdraw" className="transition hover:text-brand-600">
               {t.dash.navWithdraw}
             </Link>
           </nav>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-orange-100/70 bg-cream/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-[72px] sm:px-6 lg:gap-6 lg:px-8">
           <Link href="/" aria-label={t.nav.home} className="flex shrink-0 items-center">
             <BrandLogo logo={logo} />
@@ -79,9 +79,9 @@ export async function SiteHeader() {
                   ) : null}
                   <Link
                     href="/dashboard"
-                    className="flex items-center gap-2 rounded-xl border border-awn-100 bg-awn-50 px-3 py-2 text-sm font-semibold text-awn-800 transition hover:border-awn-300"
+                    className="flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-800 transition hover:border-brand-300"
                   >
-                    <span className="text-xs font-medium text-awn-600">{t.nav.balance}</span>
+                    <span className="text-xs font-medium text-brand-600">{t.nav.balance}</span>
                     {balance}
                   </Link>
                   <form action={logoutAction}>
@@ -128,9 +128,9 @@ export async function SiteHeader() {
         </div>
       </header>
 
-      <nav aria-label={t.header.categoriesNav} className="border-b border-slate-200 bg-white">
+      <nav aria-label={t.header.categoriesNav} className="border-b border-orange-100/70 bg-cream">
         <div className="mx-auto flex h-11 max-w-7xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
-          <Link href="/deals" className={`${navItem} font-semibold text-awn-800`}>
+          <Link href="/deals" className={`${navItem} font-semibold text-brand-800`}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -138,7 +138,7 @@ export async function SiteHeader() {
               <rect x="14" y="14" width="7" height="7" rx="1.5" />
             </svg>
             {t.header.allDeals}
-            <span className="rounded-full bg-gold-100 px-1.5 text-xs font-bold text-gold-900">{f.num(totalDeals)}</span>
+            <span className="rounded-full bg-brand-100 px-1.5 text-xs font-bold text-brand-800">{f.num(totalDeals)}</span>
           </Link>
           {categories.map((c) => (
             <Link key={c.id} href={`/deals?category=${c.id}`} className={navItem} data-nav-category={c.id}>

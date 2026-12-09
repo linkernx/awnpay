@@ -1,7 +1,26 @@
 @import "tailwindcss";
 
-/* AwnPay brand palette — green and gold taken from the official logo colours. */
+/* AwnPay brand palette — warm Munafaz-style: bright orange CTAs on a pale cream page,
+   pale lavender header strip, pale peach panels, dark navy used sparingly as an accent.
+   The deep green + gold of the AwnPay logo are kept for the wordmark only. */
 @theme {
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe6d3;
+  --color-brand-200: #ffc9a3;
+  --color-brand-300: #ffa468;
+  --color-brand-400: #ff8a3d;
+  --color-brand-500: #ff6b1a;
+  --color-brand-600: #f25c05;
+  --color-brand-700: #d94e00;
+  --color-brand-800: #b23f00;
+  --color-brand-900: #7a2e00;
+
+  --color-cream: #fffbf3;
+  --color-peach: #ffede3;
+  --color-peach-strong: #ffe3d2;
+  --color-lavender: #f3eeff;
+  --color-navy: #101c33;
+
   --color-awn-50: #ecf7f1;
   --color-awn-100: #d2ecdd;
   --color-awn-200: #a6d8bb;
@@ -24,6 +43,18 @@
   --color-gold-700: #9a6f16;
   --color-gold-800: #745314;
   --color-gold-900: #4d3810;
+
+  --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 28px rgba(16, 24, 40, 0.07);
+  --shadow-lift: 0 2px 4px rgba(16, 24, 40, 0.06), 0 16px 36px rgba(16, 24, 40, 0.1);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @layer base {
@@ -31,41 +62,41 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-cream text-slate-900 antialiased;
   }
   html:lang(bn) body,
   [lang="bn"] {
     font-family: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Vrinda", "Bangla Sangam MN", "Kohinoor Bangla", ui-sans-serif, system-ui, sans-serif;
   }
   ::selection {
-    background: var(--color-gold-200);
+    background: var(--color-brand-200);
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply bg-awn-700 text-white shadow-sm hover:bg-awn-800 focus-visible:ring-awn-600;
+    @apply bg-brand-500 text-white shadow-sm hover:bg-brand-600 focus-visible:ring-brand-500;
   }
   .btn-gold {
     @apply bg-gold-500 text-awn-950 shadow-sm hover:bg-gold-400 focus-visible:ring-gold-500;
   }
   .btn-outline {
-    @apply border border-slate-300 bg-white text-slate-800 hover:border-awn-600 hover:text-awn-700 focus-visible:ring-awn-600;
+    @apply border border-slate-300 bg-white text-slate-800 hover:border-brand-500 hover:text-brand-700 focus-visible:ring-brand-500;
   }
   .btn-ghost {
-    @apply text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-400;
+    @apply text-slate-700 hover:bg-brand-50 focus-visible:ring-slate-400;
   }
   .btn-danger {
     @apply bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500;
   }
   .btn-sm {
-    @apply rounded-lg px-3 py-1.5 text-xs;
+    @apply rounded-full px-3.5 py-1.5 text-xs;
   }
   .input {
-    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-awn-600 focus:ring-2 focus:ring-awn-600/20 focus:outline-none;
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-slate-700;
@@ -74,9 +105,16 @@
     @apply mt-1 text-xs text-slate-500;
   }
   .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.04)];
+    @apply rounded-[20px] border border-slate-200/60 bg-white shadow-soft;
   }
   .table-head {
-    @apply bg-slate-50 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
+    @apply bg-cream text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+  /* Yellow ticker strip: a single duplicated message scrolling left, paused on hover. */
+  .ticker-marquee {
+    animation: marquee 28s linear infinite;
+  }
+  .ticker-marquee:hover {
+    animation-play-state: paused;
   }
 }

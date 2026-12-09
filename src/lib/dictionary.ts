@@ -173,6 +173,8 @@ const DICTIONARY = {
     dealsTitle: s("Latest deals", "সাম্প্রতিক ডিল"),
     dealsSubtitle: s("The cashback amount is shown on every product.", "প্রতিটি পণ্যে ক্যাশব্যাকের পরিমাণ দেখানো আছে।"),
     allDeals: s("All deals", "সব ডিল"),
+    aboutTitle: s("About AwnPay", "AwnPay সম্পর্কে"),
+    faqTitle: s("Frequently asked questions", "সচরাচর জিজ্ঞাসিত প্রশ্ন"),
   },
   product: {
     buyEarn: fn((a: string) => `Buy & earn ${a}`, (a: string) => `কিনুন ও ${a} আয় করুন`),
@@ -255,6 +257,11 @@ const DICTIONARY = {
       "অর্ডারের আগে AwnPay-এ “কিনুন ও আয় করুন” চাপুন, তারপর অর্ডার আইডি ও স্ক্রিনশট জমা দিন।",
     ),
     faqTitle: s("Questions", "প্রশ্নোত্তর"),
+    q0: s("What is AwnPay?", "AwnPay কী?"),
+    a0: s(
+      "AwnPay is a cashback website for shoppers in Bangladesh. Shop at FabriLife or Daraz through AwnPay, submit your order proof, and get half of our affiliate commission back as cashback — paid in real money to bKash, Nagad or Rocket.",
+      "AwnPay বাংলাদেশের ক্রেতাদের জন্য একটি ক্যাশব্যাক ওয়েবসাইট। AwnPay-এর মাধ্যমে FabriLife বা Daraz-এ কিনুন, অর্ডারের প্রমাণ জমা দিন, আর আমাদের অ্যাফিলিয়েট কমিশনের অর্ধেক ক্যাশব্যাক হিসেবে পান — আসল টাকা বিকাশ, নগদ বা রকেটে।",
+    ),
     q1: s("How much cashback will I get?", "কত ক্যাশব্যাক পাব?"),
     a1: fn(
       (ten: string) => `The exact amount is shown on every deal: half of the commission, rounded to the nearest ${ten}.`,
