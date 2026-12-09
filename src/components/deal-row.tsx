@@ -11,8 +11,8 @@ export function SectionHeading({ id, title, subtitle, href, linkLabel }: { id?: 
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h2 id={id} className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          <span aria-hidden className="h-6 w-1.5 shrink-0 rounded-full bg-brand-600" />
+        <h2 id={id} className="flex items-center gap-2.5 text-[1.35rem] font-bold tracking-tight text-slate-900 sm:text-[1.7rem]">
+          <span aria-hidden className="h-7 w-1.5 shrink-0 rounded-full bg-brand-600" />
           {title}
         </h2>
         {subtitle ? <p className="mt-1 text-sm text-slate-500">{subtitle}</p> : null}

@@ -11,7 +11,16 @@ import { getI18n } from "@/lib/i18n";
 import { listCategoryCounts, listProducts, listStores, type ProductRow } from "@/lib/data";
 import { discountPct } from "@/lib/format";
 
-const SLIDE = "relative flex min-h-[380px] flex-col justify-between overflow-hidden px-6 pt-10 pb-16 sm:px-10 lg:min-h-[420px]";
+const SLIDE = "relative flex min-h-[400px] flex-col justify-between overflow-hidden px-6 pt-10 pb-16 sm:px-10 sm:pt-12 lg:min-h-[440px]";
+
+/** Small green check used in the hero trust row. */
+function CheckIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="m4.5 12.5 5 5 10-11" />
+    </svg>
+  );
+}
 
 function Photo({ product, className, eager = false }: { product: ProductRow; className: string; eager?: boolean }) {
   return (
@@ -20,12 +29,13 @@ function Photo({ product, className, eager = false }: { product: ProductRow; cla
   );
 }
 
-/** Full-bleed real product photo behind a slide, washed with white from the left so the text stays readable. */
+/** Full-bleed real product photo behind a slide, washed with white from the left so the text stays readable, plus a soft brand tint at the bottom for depth. */
 function SlidePhoto({ product }: { product: ProductRow }) {
   return (
     <>
       <Photo product={product} eager className="absolute inset-0 h-full w-full object-cover" />
-      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-white via-white/85 to-white/25" />
+      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-white via-white/88 to-white/15" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-brand-900/15 to-transparent" />
     </>
   );
 }
@@ -57,6 +67,14 @@ export default async function HomePage() {
   const top = [...catalogue].sort((a, b) => (discountPct(b.price, b.oldPrice) ?? 0) - (discountPct(a.price, a.oldPrice) ?? 0))[0] ?? null;
   const topOff = top ? discountPct(top.price, top.oldPrice) : null;
   const heroPhoto = showcase[0] ?? null;
+  /* Trust row facts for the brand slide — real numbers only, never invented ratings. */
+  const topStore = storesList.find((s) => s.dealCount > 0 && s.commissionPercent !== null) ?? null;
+  const memberPct = topStore?.commissionPercent != null ? f.pct(topStore.commissionPercent * MEMBER_SHARE) : null;
+  const trustItems: string[] = [
+    f.count(catalogue.length, t.stores.dealsCount),
+    memberPct ? `${memberPct} ${t.stores.cashbackWord}` : "",
+    t.home.rule3(min),
+  ].filter((s): s is string => Boolean(s));
 
   const slides: ReactNode[] = [
     <div key="brand" className={`${SLIDE} text-slate-900`}>
@@ -65,20 +83,35 @@ export default async function HomePage() {
         <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-600" /> {t.home.badge}
         </span>
-        <h1 className="mt-4 max-w-xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="mt-4 max-w-xl text-[2rem] leading-[1.12] font-extrabold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
           {t.home.title1}
           <br />
           <span className="text-brand-600">{t.home.title2}</span>
         </h1>
         <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-700 sm:text-base">{t.home.heroSubtitle}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/deals" className="btn btn-primary px-5 py-3">
+          <Link href="/deals" className="btn btn-primary px-5 py-3 shadow-md shadow-brand-600/25">
             {t.home.ctaDeals}
           </Link>
           <Link href={user ? "/dashboard" : "/register"} className="btn btn-outline px-5 py-3">
             {user ? t.home.ctaWallet : t.home.ctaJoin}
           </Link>
         </div>
+        {trustItems.length ? (
+          <ul className="mt-7 flex flex-wrap items-center gap-2" aria-label={t.home.badge}>
+            {trustItems.map((item) => (
+              <li
+                key={item}
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-slate-200"
+              >
+                <span className="text-emerald-600">
+                  <CheckIcon />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </div>,
   ];
@@ -138,7 +171,7 @@ export default async function HomePage() {
   }
 
   slides.push(
-    <div key="withdraw" className={`${SLIDE} bg-brand-50 text-slate-900`}>
+    <div key="withdraw" className={`${SLIDE} bg-linear-to-br from-brand-50 via-white to-brand-100/60 text-slate-900`}>
       <div className="relative">
         <h2 className="max-w-xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">{t.home.withdrawTitle(min)}</h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-700 sm:text-base">{t.home.withdrawBody}</p>
@@ -182,7 +215,7 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="space-y-10 pt-5 pb-6 sm:space-y-12 sm:pt-6">
+    <div className="space-y-12 pt-5 pb-8 sm:space-y-14 sm:pt-6">
       {/* Hero slider, full width */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-section="hero">
         <HeroCarousel
@@ -201,7 +234,7 @@ export default async function HomePage() {
 
       {/* Affiliate boxes — right up front, on a pale blue panel */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="top-stores" data-section="top-stores">
-        <div className="rounded-2xl bg-brand-50 px-4 py-6 sm:px-6 sm:py-8">
+        <div className="rounded-[20px] bg-linear-to-br from-brand-50 via-[#e9f1ff] to-brand-100/70 px-4 py-6 shadow-soft ring-1 ring-brand-100 sm:rounded-[28px] sm:px-6 sm:py-8">
           <SectionHeading id="top-stores" title={t.stores.topTitle} subtitle={t.stores.popularSubtitle} href="/stores" linkLabel={t.stores.viewAll} />
           <div className="grid gap-4 sm:grid-cols-2">
             {storesList.map((store) => (
@@ -214,7 +247,7 @@ export default async function HomePage() {
       {/* Shop By Category — pale lavender-grey panel, horizontal tile row */}
       {categories.length ? (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="categories-title" data-section="categories">
-          <div className="rounded-2xl bg-[#f4f4f8] px-4 py-6 sm:px-6 sm:py-7">
+          <div className="rounded-[20px] bg-[#f4f4f8] px-4 py-6 shadow-soft ring-1 ring-slate-200/60 sm:rounded-[28px] sm:px-6 sm:py-7">
             <SectionHeading id="categories-title" title={t.home.categoriesTitle} />
             <ScrollRow prevLabel={rowLabels.prev} nextLabel={rowLabels.next}>
               {categories.map((c) => (
@@ -240,9 +273,8 @@ export default async function HomePage() {
         </h2>
         <ol className="mt-8 grid gap-4 text-left sm:grid-cols-3">
           {howSteps.map(([title, body], i) => (
-            <li key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="text-4xl font-black text-brand-600" aria-hidden>
-                {f.num(0)}
+            <li key={title} className="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600 text-xl font-black text-white shadow-md shadow-brand-600/25" aria-hidden>
                 {f.num(i + 1)}
               </span>
               <h3 className="mt-3 font-bold text-slate-900">{title}</h3>

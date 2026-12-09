@@ -42,7 +42,7 @@ export function HeroCarousel({ slides, labels }: { slides: ReactNode[]; labels: 
       aria-roledescription="carousel"
       aria-label={labels.region}
       data-hero-carousel
-      className="relative overflow-hidden rounded-lg shadow-md ring-1 ring-slate-200/70"
+      className="relative overflow-hidden rounded-[20px] shadow-lift ring-1 ring-brand-100 sm:rounded-[28px]"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}

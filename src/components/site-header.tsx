@@ -48,13 +48,20 @@ export async function SiteHeader() {
   ]
     .filter((s): s is string => Boolean(s))
     .join("  •  ");
+  /* Short strip for phones: the full message truncates mid-word at 390px, so small
+     screens show only the strongest fact and the full message appears from sm up. */
+  const stripShort =
+    topStore && topStore.commissionPercent !== null
+      ? t.stores.shopLine(topStore.name, f.pct(topStore.commissionPercent * MEMBER_SHARE))
+      : t.home.rule3(min);
 
   return (
     <div className="sticky top-0 z-40">
-      {/* Royal-blue utility strip */}
-      <div className="bg-brand-600 text-xs font-medium text-white">
+      {/* Royal-blue utility strip — gentle gradient for depth */}
+      <div className="bg-linear-to-r from-brand-700 via-brand-600 to-brand-500 text-xs font-medium text-white">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <p className="min-w-0 truncate">{stripMessage}</p>
+          <p className="min-w-0 truncate sm:hidden">{stripShort}</p>
+          <p className="hidden min-w-0 truncate sm:block">{stripMessage}</p>
           <nav aria-label={t.header.helpNav} className="hidden shrink-0 items-center gap-5 md:flex">
             <Link href="/how-it-works" className="transition hover:text-brand-100">
               {t.nav.how}

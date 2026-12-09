@@ -32,7 +32,7 @@ export function ProductCard({
   const buttonClass = "btn btn-primary w-full px-2 py-2 text-center text-xs leading-tight whitespace-normal sm:text-sm";
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${className}`}
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05),0_10px_24px_rgba(16,24,40,0.06)] transition hover:-translate-y-1 hover:shadow-lift ${className}`}
       data-product-id={product.id}
     >
       <div className="relative">
@@ -48,7 +48,7 @@ export function ProductCard({
         </div>
         {off ? (
           <span
-            className="absolute top-2.5 left-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-center text-[11px] leading-tight font-extrabold text-white shadow-md"
+            className="absolute top-2.5 left-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-center text-[11px] leading-tight font-extrabold text-white shadow-md ring-2 ring-white"
             data-discount={off}
           >
             -{f.pct(off)}
@@ -59,7 +59,7 @@ export function ProductCard({
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-bold text-slate-900">{product.title}</h3>
         <p className="mt-1 truncate text-xs text-slate-500">{product.storeName}</p>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-          <span className="text-lg font-extrabold text-slate-900 sm:text-xl" data-price={product.price}>
+          <span className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-[1.4rem]" data-price={product.price}>
             {f.taka(product.price)}
           </span>
           {product.oldPrice ? (
@@ -69,7 +69,7 @@ export function ProductCard({
           ) : null}
         </div>
         <p className="mt-2">
-          <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200" data-cashback={product.cashback}>
+          <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200" data-cashback={product.cashback}>
             {t.product.cashbackBadge(cashback)}
           </span>
         </p>
@@ -100,7 +100,7 @@ export function ProductCard({
 export function CategoryTile({ id, label, count, countLabel, imageId }: { id: string; label: string; count: number; countLabel: string; imageId: number | null }) {
   return (
     <Link href={`/deals?category=${id}`} data-category-tile={id} className="group block w-28 shrink-0 sm:w-32">
-      <span className="block overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm transition group-hover:shadow-md">
+      <span className="block overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-soft transition group-hover:-translate-y-0.5 group-hover:shadow-lift">
         <span className="relative block aspect-square overflow-hidden rounded-lg bg-slate-50">
           {imageId ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -154,11 +154,11 @@ export function StoreBox({ store, t, f }: { store: StoreRow; t: Dict; f: Formatt
   return (
     <article
       data-store-box={store.slug}
-      className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group relative flex flex-col items-center rounded-2xl border border-slate-200/70 bg-linear-to-b from-white to-brand-50/70 p-5 text-center shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
     >
       {store.logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={store.logoUrl} alt={t.stores.logoAlt(store.name)} className="h-12 w-auto max-w-36 object-contain" decoding="async" data-store-logo />
+        <img src={store.logoUrl} alt={t.stores.logoAlt(store.name)} className="h-14 w-auto max-w-36 object-contain" decoding="async" data-store-logo />
       ) : (
         <StoreAvatar name={store.name} color={store.brandColor} size="md" />
       )}
