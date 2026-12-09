@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* AwnPay brand palette — green and gold taken from the official logo colours. */
+@theme {
+  --color-awn-50: #ecf7f1;
+  --color-awn-100: #d2ecdd;
+  --color-awn-200: #a6d8bb;
+  --color-awn-300: #6fbd92;
+  --color-awn-400: #3a9c6a;
+  --color-awn-500: #13804f;
+  --color-awn-600: #046c42;
+  --color-awn-700: #005e39;
+  --color-awn-800: #004a2d;
+  --color-awn-900: #003621;
+  --color-awn-950: #00241a;
+
+  --color-gold-50: #fdf8ea;
+  --color-gold-100: #faeec9;
+  --color-gold-200: #f4db91;
+  --color-gold-300: #edc85e;
+  --color-gold-400: #e6b944;
+  --color-gold-500: #e0ac32;
+  --color-gold-600: #c38f1d;
+  --color-gold-700: #9a6f16;
+  --color-gold-800: #745314;
+  --color-gold-900: #4d3810;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+  html:lang(bn) body,
+  [lang="bn"] {
+    font-family: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Vrinda", "Bangla Sangam MN", "Kohinoor Bangla", ui-sans-serif, system-ui, sans-serif;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-awn-700 text-white shadow-sm hover:bg-awn-800 focus-visible:ring-awn-600;
+  }
+  .btn-gold {
+    @apply bg-gold-500 text-awn-950 shadow-sm hover:bg-gold-400 focus-visible:ring-gold-500;
+  }
+  .btn-outline {
+    @apply border border-slate-300 bg-white text-slate-800 hover:border-awn-600 hover:text-awn-700 focus-visible:ring-awn-600;
+  }
+  .btn-ghost {
+    @apply text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-400;
+  }
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500;
+  }
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400 focus:border-awn-600 focus:ring-2 focus:ring-awn-600/20 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .hint {
+    @apply mt-1 text-xs text-slate-500;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.04)];
+  }
+  .table-head {
+    @apply bg-slate-50 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
+  }
+}
