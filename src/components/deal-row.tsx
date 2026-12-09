@@ -6,19 +6,22 @@ import { ScrollRow } from "@/components/scroll-row";
 export const ROW_CARD =
   "w-[calc(46%_-_0.375rem)] shrink-0 snap-start sm:w-[calc(33.333%_-_0.5rem)] md:w-[calc(25%_-_0.5625rem)] lg:w-[calc(20%_-_0.6rem)]";
 
-/** Homepage section heading: title with a gold accent bar and an optional "View all" link. */
+/** Homepage section heading: bold black title with a blue accent bar and an optional outlined "See All" button top-right. */
 export function SectionHeading({ id, title, subtitle, href, linkLabel }: { id?: string; title: ReactNode; subtitle?: string; href?: string; linkLabel?: string }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         <h2 id={id} className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-          <span aria-hidden className="h-6 w-1.5 shrink-0 rounded-full bg-linear-to-b from-brand-400 to-brand-600" />
+          <span aria-hidden className="h-6 w-1.5 shrink-0 rounded-full bg-brand-600" />
           {title}
         </h2>
         {subtitle ? <p className="mt-1 text-sm text-slate-500">{subtitle}</p> : null}
       </div>
       {href && linkLabel ? (
-        <Link href={href} className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50">
+        <Link
+          href={href}
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-brand-600 bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+        >
           {linkLabel} <span aria-hidden>→</span>
         </Link>
       ) : null}

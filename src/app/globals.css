@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
-/* AwnPay brand palette — warm Munafaz-style: bright orange CTAs on a pale cream page,
-   pale lavender header strip, pale peach panels, dark navy used sparingly as an accent.
-   The deep green + gold of the AwnPay logo are kept for the wordmark only. */
+/* AwnPay brand palette — Rokomari-style: royal blue primary on a white page,
+   pale blue/lavender panels, red discount badges, green in-stock text.
+   The deep green + gold of the old AwnPay logo are kept only where other pages
+   still reference them; the header logo is the black-A/red-swoosh v2 file. */
 @theme {
-  --color-brand-50: #fff4ec;
-  --color-brand-100: #ffe6d3;
-  --color-brand-200: #ffc9a3;
-  --color-brand-300: #ffa468;
-  --color-brand-400: #ff8a3d;
-  --color-brand-500: #ff6b1a;
-  --color-brand-600: #f25c05;
-  --color-brand-700: #d94e00;
-  --color-brand-800: #b23f00;
-  --color-brand-900: #7a2e00;
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe8fe;
+  --color-brand-200: #bfd7fe;
+  --color-brand-300: #93bafe;
+  --color-brand-400: #608afa;
+  --color-brand-500: #2f66f6;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #1e40af;
+  --color-brand-800: #1e3a8a;
+  --color-brand-900: #172554;
 
-  --color-cream: #fffbf3;
+  --color-cream: #ffffff;
   --color-peach: #ffede3;
   --color-peach-strong: #ffe3d2;
-  --color-lavender: #f3eeff;
+  --color-lavender: #f2f2f7;
   --color-navy: #101c33;
 
   --color-awn-50: #ecf7f1;
@@ -48,21 +49,12 @@
   --shadow-lift: 0 2px 4px rgba(16, 24, 40, 0.06), 0 16px 36px rgba(16, 24, 40, 0.1);
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-cream text-slate-900 antialiased;
+    @apply bg-white text-slate-900 antialiased;
   }
   html:lang(bn) body,
   [lang="bn"] {
@@ -108,13 +100,6 @@
     @apply rounded-[20px] border border-slate-200/60 bg-white shadow-soft;
   }
   .table-head {
-    @apply bg-cream text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
-  }
-  /* Yellow ticker strip: a single duplicated message scrolling left, paused on hover. */
-  .ticker-marquee {
-    animation: marquee 28s linear infinite;
-  }
-  .ticker-marquee:hover {
-    animation-play-state: paused;
+    @apply bg-slate-50 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase;
   }
 }

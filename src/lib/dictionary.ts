@@ -48,6 +48,7 @@ const DICTIONARY = {
     searchPlaceholder: s("Search deals — hoodie, panjabi, jeans…", "ডিল খুঁজুন — হুডি, পাঞ্জাবি, জিন্স…"),
     searchButton: s("Search", "খুঁজুন"),
     allDeals: s("All deals", "সব ডিল"),
+    allCategories: s("All categories", "সকল ক্যাটাগরি"),
     categoriesNav: s("Deal categories", "ডিল ক্যাটাগরি"),
     helpNav: s("Help", "সহায়তা"),
     strip: fn(
@@ -191,6 +192,7 @@ const DICTIONARY = {
       "অ্যাফিলিয়েট কমিশনের অর্ধেক আপনি ক্যাশব্যাক হিসেবে পান, ডেলিভারির পর নিশ্চিত হয়।",
     ),
     dealsCount: count("deal", "deals", "টি ডিল"),
+    topTitle: s("Top Cashback Stores", "সেরা ক্যাশব্যাক স্টোর"),
     popularTitle: s("Popular stores and cashback offers", "জনপ্রিয় দোকান এবং ক্যাশব্যাক অফার"),
     popularSubtitle: s("Shop through AwnPay and earn cashback on your order.", "AwnPay-এর মাধ্যমে কিনুন এবং অর্ডারে ক্যাশব্যাক পান।"),
     viewAll: s("View all stores", "সব স্টোর দেখুন"),

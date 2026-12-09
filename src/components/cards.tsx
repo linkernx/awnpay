@@ -7,9 +7,10 @@ import type { Dict } from "@/lib/dictionary";
 import { discountPct, type Formatters } from "@/lib/format";
 
 /**
- * Deal card, Munafaz-style: square product photo with a red/pink % OFF pill top-left,
- * a store pill (name + green live dot) overlapping the photo's bottom edge, bold title,
- * bold price with struck old price, a pale peach cashback pill, and an orange CTA.
+ * Deal card, Rokomari-style: white card with a thin grey border, square product photo,
+ * small grey store name, bold title (2 lines), bold black sale price with a grey
+ * struck old price, a red circular % OFF badge overlapping the image's top-left corner,
+ * a soft cashback pill, and a blue CTA. No invented stars, reviews or stock lines.
  */
 export function ProductCard({
   product,
@@ -31,11 +32,11 @@ export function ProductCard({
   const buttonClass = "btn btn-primary w-full px-2 py-2 text-center text-xs leading-tight whitespace-normal sm:text-sm";
   return (
     <article
-      className={`group flex flex-col rounded-[20px] bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift ${className}`}
+      className={`group flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${className}`}
       data-product-id={product.id}
     >
       <div className="relative">
-        <div className="relative aspect-square overflow-hidden rounded-t-[20px] bg-peach">
+        <div className="relative aspect-square overflow-hidden bg-slate-50">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/img/${product.id}`}
@@ -46,19 +47,19 @@ export function ProductCard({
           />
         </div>
         {off ? (
-          <span className="absolute top-3 left-3 rounded-full bg-rose-500 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-md" data-discount={off}>
-            {t.product.percentOff(f.pct(off))}
+          <span
+            className="absolute top-2.5 left-2.5 flex h-11 w-11 items-center justify-center rounded-full bg-red-600 text-center text-[11px] leading-tight font-extrabold text-white shadow-md"
+            data-discount={off}
+          >
+            -{f.pct(off)}
           </span>
         ) : null}
-        <span className="absolute -bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white py-1 pr-3 pl-2 text-xs font-bold text-slate-800 shadow-md ring-1 ring-slate-100">
-          <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden />
-          {product.storeName}
-        </span>
       </div>
-      <div className="flex flex-1 flex-col p-4 pt-6">
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-bold text-slate-900">{product.title}</h3>
+        <p className="mt-1 truncate text-xs text-slate-500">{product.storeName}</p>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-          <span className="text-xl font-extrabold text-slate-900" data-price={product.price}>
+          <span className="text-lg font-extrabold text-slate-900 sm:text-xl" data-price={product.price}>
             {f.taka(product.price)}
           </span>
           {product.oldPrice ? (
@@ -68,7 +69,7 @@ export function ProductCard({
           ) : null}
         </div>
         <p className="mt-2">
-          <span className="inline-flex items-center rounded-full bg-peach px-2.5 py-1 text-xs font-bold text-brand-700" data-cashback={product.cashback}>
+          <span className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200" data-cashback={product.cashback}>
             {t.product.cashbackBadge(cashback)}
           </span>
         </p>
@@ -92,29 +93,24 @@ export function ProductCard({
 }
 
 /**
- * Category tile: full-bleed real product photo, dark gradient at the bottom,
- * white bold label bottom-left with a small count pill. Fixed width for the
- * horizontally scrolling category row.
+ * Category tile, Rokomari-style: a white rounded-square image box with the real
+ * category photo, and the category label in small black text centred BELOW the box.
+ * Fixed narrow width for the horizontally scrolling category row.
  */
 export function CategoryTile({ id, label, count, countLabel, imageId }: { id: string; label: string; count: number; countLabel: string; imageId: number | null }) {
   return (
-    <Link
-      href={`/deals?category=${id}`}
-      data-category-tile={id}
-      className="group relative block w-44 shrink-0 overflow-hidden rounded-[20px] shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift sm:w-52"
-    >
-      <span className="relative block aspect-[3/4] bg-peach">
-        {imageId ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/img/${imageId}`} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-        ) : null}
-        <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
-      </span>
-      <span className="absolute right-3 bottom-3 left-3 text-left">
-        <span className="block text-sm leading-snug font-extrabold text-white drop-shadow sm:text-base">{label}</span>
-        <span className="mt-1.5 inline-flex rounded-full bg-white/95 px-2 py-0.5 text-[11px] font-bold text-brand-800" data-category-count={count}>
-          {countLabel}
+    <Link href={`/deals?category=${id}`} data-category-tile={id} className="group block w-28 shrink-0 sm:w-32">
+      <span className="block overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm transition group-hover:shadow-md">
+        <span className="relative block aspect-square overflow-hidden rounded-lg bg-slate-50">
+          {imageId ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/img/${imageId}`} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+          ) : null}
         </span>
+      </span>
+      <span className="mt-2 block text-center text-sm leading-snug font-semibold text-slate-900">{label}</span>
+      <span className="mt-0.5 block text-center text-xs text-slate-500" data-category-count={count}>
+        {countLabel}
       </span>
     </Link>
   );
@@ -145,9 +141,9 @@ export function StoreLogo({
 }
 
 /**
- * Store box — homepage "Popular Stores" and the /stores page share this exact component:
+ * Store box — homepage "Top Cashback Stores" and the /stores page share this exact component:
  * centred white card, store logo centred on top, bold name, one short cashback line and a
- * full-width orange Shop Now pill. The cashback line shows a % only when the store has a
+ * full-width blue Shop Now pill. The cashback line shows a % only when the store has a
  * real commission (member gets half); a store with no deals shows "No deals yet" and no
  * Shop Now button — never an invented number.
  */
@@ -158,7 +154,7 @@ export function StoreBox({ store, t, f }: { store: StoreRow; t: Dict; f: Formatt
   return (
     <article
       data-store-box={store.slug}
-      className="group relative flex flex-col items-center rounded-[20px] bg-white p-5 text-center shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
+      className="group relative flex flex-col items-center rounded-xl border border-slate-200 bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
     >
       {store.logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element

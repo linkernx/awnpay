@@ -7,8 +7,8 @@ import { LangToggle } from "@/components/lang-toggle";
 import { MobileNav } from "@/components/mobile-nav";
 import { getCurrentUser } from "@/lib/auth";
 import { getLogoInfo } from "@/lib/brand";
-import { MIN_WITHDRAWAL } from "@/lib/config";
-import { getWallet, listCategoryCounts } from "@/lib/data";
+import { MEMBER_SHARE, MIN_WITHDRAWAL } from "@/lib/config";
+import { getWallet, listCategoryCounts, listStores } from "@/lib/data";
 import { getI18n } from "@/lib/i18n";
 
 function Search({ id, labels }: { id: string; labels: SearchLabels }) {
@@ -20,15 +20,18 @@ function Search({ id, labels }: { id: string; labels: SearchLabels }) {
 }
 
 /**
- * Three-part header: info strip, sticky main bar (AwnPay logo + deal search + account),
- * and a category bar built from the real deal categories with live counts.
+ * Rokomari-style sticky header: a royal-blue utility strip with the real cashback
+ * message, a white main bar (logo + big blue-outlined search + account), and a
+ * horizontally scrolling category nav. The whole block stays pinned while scrolling.
+ * Every row clips inside its own container — nothing here may widen the page.
  */
 export async function SiteHeader() {
-  const [{ t, f, locale }, user, logo, categories] = await Promise.all([
+  const [{ t, f, locale }, user, logo, categories, storesList] = await Promise.all([
     getI18n(),
     getCurrentUser().catch(() => null),
     getLogoInfo(),
     listCategoryCounts().catch(() => []),
+    listStores().catch(() => []),
   ]);
   const wallet = user ? await getWallet(user.id).catch(() => null) : null;
   const isAdmin = user?.role === "admin";
@@ -36,29 +39,40 @@ export async function SiteHeader() {
   const totalDeals = categories.reduce((sum, c) => sum + c.count, 0);
   const searchLabels: SearchLabels = { label: t.header.searchLabel, placeholder: t.header.searchPlaceholder, button: t.header.searchButton };
   const navItem = "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-slate-700 transition hover:bg-brand-50 hover:text-brand-800";
+  const min = f.taka(MIN_WITHDRAWAL);
+  const topStore = storesList.find((s) => s.dealCount > 0 && s.commissionPercent !== null) ?? null;
+  const stripMessage = [
+    topStore && topStore.commissionPercent !== null ? t.stores.shopLine(topStore.name, f.pct(topStore.commissionPercent * MEMBER_SHARE)) : null,
+    t.home.rule3(min),
+    `${t.methods.bkash}/${t.methods.rocket}`,
+  ]
+    .filter((s): s is string => Boolean(s))
+    .join("  •  ");
 
   return (
-    <>
-      <div className="hidden bg-lavender text-xs font-medium text-[#4a3a6b] md:block">
+    <div className="sticky top-0 z-40">
+      {/* Royal-blue utility strip */}
+      <div className="bg-brand-600 text-xs font-medium text-white">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <p className="truncate">{t.header.strip(f.taka(MIN_WITHDRAWAL))}</p>
-          <nav aria-label={t.header.helpNav} className="flex shrink-0 items-center gap-5">
-            <Link href="/how-it-works" className="transition hover:text-brand-600">
+          <p className="min-w-0 truncate">{stripMessage}</p>
+          <nav aria-label={t.header.helpNav} className="hidden shrink-0 items-center gap-5 md:flex">
+            <Link href="/how-it-works" className="transition hover:text-brand-100">
               {t.nav.how}
             </Link>
-            <Link href="/dashboard/proofs" className="transition hover:text-brand-600">
+            <Link href="/dashboard/proofs" className="transition hover:text-brand-100">
               {t.dash.submitProofCta}
             </Link>
-            <Link href="/dashboard/withdraw" className="transition hover:text-brand-600">
+            <Link href="/dashboard/withdraw" className="transition hover:text-brand-100">
               {t.dash.navWithdraw}
             </Link>
           </nav>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-orange-100/70 bg-cream/95 backdrop-blur">
+      {/* White main bar: logo, big search, account */}
+      <header className="relative border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:h-[72px] sm:px-6 lg:gap-6 lg:px-8">
-          <Link href="/" aria-label={t.nav.home} className="flex shrink-0 items-center">
+          <Link href="/" aria-label={t.nav.home} className="flex min-w-0 shrink-0 items-center">
             <BrandLogo logo={logo} />
           </Link>
 
@@ -68,7 +82,7 @@ export async function SiteHeader() {
             </div>
           </div>
 
-          <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <div className="ml-auto flex min-w-0 items-center gap-2 md:ml-0">
             <div className="hidden items-center gap-2 lg:flex">
               {user ? (
                 <>
@@ -128,17 +142,18 @@ export async function SiteHeader() {
         </div>
       </header>
 
-      <nav aria-label={t.header.categoriesNav} className="border-b border-orange-100/70 bg-cream">
+      {/* Category nav — scrolls horizontally inside its own container */}
+      <nav aria-label={t.header.categoriesNav} className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-11 max-w-7xl items-center gap-1 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
-          <Link href="/deals" className={`${navItem} font-semibold text-brand-800`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          <Link
+            href="/deals"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand-600 px-3.5 py-1.5 font-semibold text-white transition hover:bg-brand-700"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+              <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
-            {t.header.allDeals}
-            <span className="rounded-full bg-brand-100 px-1.5 text-xs font-bold text-brand-800">{f.num(totalDeals)}</span>
+            {t.header.allCategories}
+            <span className="rounded-full bg-white/25 px-1.5 text-xs font-bold">{f.num(totalDeals)}</span>
           </Link>
           {categories.map((c) => (
             <Link key={c.id} href={`/deals?category=${c.id}`} className={navItem} data-nav-category={c.id}>
@@ -155,6 +170,6 @@ export async function SiteHeader() {
           </Link>
         </div>
       </nav>
-    </>
+    </div>
   );
 }

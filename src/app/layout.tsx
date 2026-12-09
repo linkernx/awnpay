@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#ff6b1a" };
+export const viewport: Viewport = { themeColor: "#1d4ed8" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();

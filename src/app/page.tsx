@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CategoryTile, ProductCard, StoreBox } from "@/components/cards";
-import { SectionHeading } from "@/components/deal-row";
+import { DealRow, ROW_CARD, SectionHeading } from "@/components/deal-row";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { ScrollRow } from "@/components/scroll-row";
@@ -20,41 +20,22 @@ function Photo({ product, className, eager = false }: { product: ProductRow; cla
   );
 }
 
-/** Full-bleed real product photo behind a slide, washed with cream from the left so the text stays readable. */
+/** Full-bleed real product photo behind a slide, washed with white from the left so the text stays readable. */
 function SlidePhoto({ product }: { product: ProductRow }) {
   return (
     <>
       <Photo product={product} eager className="absolute inset-0 h-full w-full object-cover" />
-      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-cream via-cream/85 to-cream/25" />
+      <div aria-hidden className="absolute inset-0 bg-linear-to-r from-white via-white/85 to-white/25" />
     </>
   );
 }
 
-/** Pale ticket/coupon strip overlaid at the bottom of each hero slide. */
-function TicketStrip({ text, href, label }: { text: string; href: string; label: string }) {
-  return (
-    <div className="relative z-10 mt-8 flex items-center gap-3 rounded-full bg-white/95 py-2 pr-2 pl-2.5 shadow-lg ring-1 ring-black/5">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/favicon" alt="" aria-hidden className="h-9 w-9 shrink-0 rounded-xl object-cover ring-1 ring-black/5" />
-      <span className="min-w-0 flex-1 truncate text-sm font-bold text-slate-900">{text}</span>
-      <Link
-        href={href}
-        aria-label={label}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white transition hover:bg-brand-600"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </Link>
-    </div>
-  );
-}
-
 /**
- * Homepage — Munafaz-style: orange CTA system on a pale cream page, photographic hero
- * with a ticket strip, yellow ticker, photo category tiles, peach stores panel, a
- * two-column deals grid, how-it-works, FAQ and about. Every number, photo and product
- * comes from the real catalogue.
+ * Homepage — Rokomari-style: sticky blue header, photographic hero carousel, the
+ * affiliate (Top Cashback Stores) boxes right up front, a Shop By Category panel, a
+ * horizontally scrolling deals row, how-it-works, FAQ and about. Every number, photo
+ * and product comes from the real catalogue. No horizontal overflow: every row and
+ * carousel clips inside its own container.
  */
 export default async function HomePage() {
   const [{ t, f }, user, storesList, categories, catalogue] = await Promise.all([
@@ -79,10 +60,10 @@ export default async function HomePage() {
 
   const slides: ReactNode[] = [
     <div key="brand" className={`${SLIDE} text-slate-900`}>
-      {heroPhoto ? <SlidePhoto product={heroPhoto} /> : <div aria-hidden className="absolute inset-0 bg-linear-to-br from-peach via-cream to-gold-100" />}
+      {heroPhoto ? <SlidePhoto product={heroPhoto} /> : <div aria-hidden className="absolute inset-0 bg-linear-to-br from-brand-50 via-white to-slate-100" />}
       <div className="relative">
         <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-500" /> {t.home.badge}
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-600" /> {t.home.badge}
         </span>
         <h1 className="mt-4 max-w-xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
           {t.home.title1}
@@ -99,7 +80,6 @@ export default async function HomePage() {
           </Link>
         </div>
       </div>
-      <TicketStrip text={t.home.rule1} href="/deals" label={t.home.ctaDeals} />
     </div>,
   ];
 
@@ -109,10 +89,10 @@ export default async function HomePage() {
     const photo = catalogue.find((p) => p.storeId === store.id) ?? null;
     slides.push(
       <div key={`store-${store.id}`} className={`${SLIDE} text-slate-900`}>
-        {photo ? <SlidePhoto product={photo} /> : <div aria-hidden className="absolute inset-0 bg-linear-to-br from-gold-100 via-cream to-peach" />}
+        {photo ? <SlidePhoto product={photo} /> : <div aria-hidden className="absolute inset-0 bg-linear-to-br from-brand-50 via-white to-slate-100" />}
         <div className="relative">
           {store.logoUrl ? (
-            <span className="inline-flex h-12 items-center rounded-2xl bg-white px-4 shadow-md ring-1 ring-black/5">
+            <span className="inline-flex h-12 items-center rounded-xl bg-white px-4 shadow-md ring-1 ring-black/5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={store.logoUrl} alt={t.stores.logoAlt(store.name)} className="h-7 w-auto" />
             </span>
@@ -129,7 +109,6 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <TicketStrip text={t.stores.shopLine(store.name, f.pct(commission * MEMBER_SHARE))} href={`/stores/${store.slug}`} label={t.home.shopStore(store.name)} />
       </div>,
     );
   }
@@ -145,7 +124,7 @@ export default async function HomePage() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <span className="text-4xl font-extrabold">{f.taka(top.price)}</span>
             {top.oldPrice ? <s className="text-lg text-slate-400">{f.taka(top.oldPrice)}</s> : null}
-            {topOff ? <span className="rounded-full bg-rose-500 px-2.5 py-1 text-sm font-extrabold text-white">{t.product.percentOff(f.pct(topOff))}</span> : null}
+            {topOff ? <span className="rounded-full bg-red-600 px-2.5 py-1 text-sm font-extrabold text-white">{t.product.percentOff(f.pct(topOff))}</span> : null}
           </div>
           <p className="mt-3 inline-flex rounded-full bg-white/85 px-3 py-1.5 text-sm font-bold text-brand-700 ring-1 ring-brand-200">{t.home.plusCashback(f.taka(top.cashback))}</p>
           <div className="mt-6">
@@ -154,13 +133,12 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <TicketStrip text={t.home.plusCashback(f.taka(top.cashback))} href="/deals?sort=discount" label={t.home.seeSavings} />
       </div>,
     );
   }
 
   slides.push(
-    <div key="withdraw" className={`${SLIDE} bg-peach text-slate-900`}>
+    <div key="withdraw" className={`${SLIDE} bg-brand-50 text-slate-900`}>
       <div className="relative">
         <h2 className="max-w-xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">{t.home.withdrawTitle(min)}</h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-700 sm:text-base">{t.home.withdrawBody}</p>
@@ -181,22 +159,12 @@ export default async function HomePage() {
         </div>
       </div>
       <div aria-hidden className="pointer-events-none absolute right-10 bottom-24 hidden md:block">
-        <div className="flex h-44 w-44 items-center justify-center rounded-full bg-brand-500 shadow-2xl shadow-brand-700/30 ring-8 ring-white">
+        <div className="flex h-44 w-44 items-center justify-center rounded-full bg-brand-600 shadow-2xl shadow-brand-700/30 ring-8 ring-white">
           <span className="text-7xl font-black text-white">৳</span>
         </div>
       </div>
-      <TicketStrip text={t.home.rule3(min)} href="/how-it-works" label={t.nav.how} />
     </div>,
   );
-
-  /* ---------------- ticker (real message, repeated for the marquee) ---------------- */
-  const fabrilife = storesList.find((s) => s.dealCount > 0 && s.commissionPercent !== null) ?? null;
-  const tickerSegments = [
-    fabrilife && fabrilife.commissionPercent !== null ? t.stores.shopLine(fabrilife.name, f.pct(fabrilife.commissionPercent * MEMBER_SHARE)) : null,
-    t.home.rule3(min),
-    t.home.rule4,
-  ].filter((s): s is string => Boolean(s));
-  const tickerHalf = tickerSegments.map((s) => `${s}  •  `).join("");
 
   /* ---------------- how it works (3 cards) ---------------- */
   const howSteps: [string, string][] = [
@@ -231,31 +199,23 @@ export default async function HomePage() {
         />
       </section>
 
-      {/* Yellow ticker strip */}
-      <div className="overflow-hidden bg-[#ffd23f] py-2.5" data-section="ticker" aria-label={tickerSegments.join(" ")}>
-        <div className="ticker-marquee flex w-max items-center whitespace-nowrap">
-          {[0, 1].map((half) => (
-            <span key={half} aria-hidden={half === 1} className="text-sm font-extrabold text-[#3d2e00]">
-              {tickerHalf}
-              {tickerHalf}
-              {tickerHalf}
-            </span>
-          ))}
+      {/* Affiliate boxes — right up front, on a pale blue panel */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="top-stores" data-section="top-stores">
+        <div className="rounded-2xl bg-brand-50 px-4 py-6 sm:px-6 sm:py-8">
+          <SectionHeading id="top-stores" title={t.stores.topTitle} subtitle={t.stores.popularSubtitle} href="/stores" linkLabel={t.stores.viewAll} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {storesList.map((store) => (
+              <StoreBox key={store.id} store={store} t={t} f={f} />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Tagline */}
-      <p className="mx-auto max-w-3xl px-4 text-center text-2xl leading-snug font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-        {t.home.title1} <span className="text-brand-600">{t.home.title2}</span>
-      </p>
-
-      {/* Cashback categories — horizontally scrolling photo tiles */}
+      {/* Shop By Category — pale lavender-grey panel, horizontal tile row */}
       {categories.length ? (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="categories-title" data-section="categories">
-          <h2 id="categories-title" className="text-center text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-            {t.home.categoriesTitle}
-          </h2>
-          <div className="mt-5">
+          <div className="rounded-2xl bg-[#f4f4f8] px-4 py-6 sm:px-6 sm:py-7">
+            <SectionHeading id="categories-title" title={t.home.categoriesTitle} />
             <ScrollRow prevLabel={rowLabels.prev} nextLabel={rowLabels.next}>
               {categories.map((c) => (
                 <CategoryTile key={c.id} id={c.id} label={t.cat[c.id]} count={c.count} countLabel={f.count(c.count, t.stores.dealsCount)} imageId={byId.get(c.sampleId)?.id ?? null} />
@@ -265,37 +225,12 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* Top cashback stores on a pale peach panel */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="popular-stores" data-section="popular-stores">
-        <div className="rounded-[28px] bg-peach px-4 py-7 sm:px-7 sm:py-9">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-extrabold tracking-[0.18em] text-brand-700 uppercase">{t.home.partnersEyebrow}</p>
-              <h2 id="popular-stores" className="mt-1 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                {t.stores.popularTitle}
-              </h2>
-            </div>
-            <Link href="/stores" className="btn btn-primary btn-sm">
-              {t.stores.viewAll}
-            </Link>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {storesList.map((store) => (
-              <StoreBox key={store.id} store={store} t={t} f={f} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Latest deals — 2-column grid of all 20 real deals */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="latest-deals-title" data-section="latest-deals">
-        <SectionHeading id="latest-deals-title" title={t.home.dealsTitle} subtitle={t.home.dealsSubtitle} href="/deals" linkLabel={t.home.viewAll} />
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {catalogue.map((p) => (
-            <ProductCard key={p.id} product={p} t={t} f={f} loggedIn={Boolean(user)} returnTo="/deals" />
-          ))}
-        </div>
-      </section>
+      {/* Latest deals — horizontally scrolling Rokomari-style cards */}
+      <DealRow id="latest-deals" title={t.home.dealsTitle} subtitle={t.home.dealsSubtitle} href="/deals" linkLabel={t.home.viewAll} labels={rowLabels}>
+        {catalogue.map((p) => (
+          <ProductCard key={p.id} product={p} t={t} f={f} loggedIn={Boolean(user)} returnTo="/deals" className={ROW_CARD} />
+        ))}
+      </DealRow>
 
       {/* How AwnPay works */}
       <section className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8" aria-labelledby="how-title">
@@ -305,8 +240,8 @@ export default async function HomePage() {
         </h2>
         <ol className="mt-8 grid gap-4 text-left sm:grid-cols-3">
           {howSteps.map(([title, body], i) => (
-            <li key={title} className="rounded-[24px] bg-white p-6 shadow-soft">
-              <span className="text-4xl font-black text-brand-500" aria-hidden>
+            <li key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <span className="text-4xl font-black text-brand-600" aria-hidden>
                 {f.num(0)}
                 {f.num(i + 1)}
               </span>
@@ -327,13 +262,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* About AwnPay — dark navy accent block, real facts only */}
+      {/* About AwnPay — white card, real facts only */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="about-title">
-        <div className="rounded-[28px] bg-navy px-6 py-10 text-center text-white sm:px-10">
-          <h2 id="about-title" className="text-xl font-extrabold tracking-tight sm:text-2xl">
+        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm sm:px-10">
+          <h2 id="about-title" className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
             {t.home.aboutTitle}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {t.footer.about} {t.home.trust1} {t.home.rule4}
           </p>
         </div>
