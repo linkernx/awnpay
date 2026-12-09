@@ -3,7 +3,7 @@ import { getI18n } from "@/lib/i18n";
 
 export async function SiteFooter() {
   const { t, f } = await getI18n();
-  const payouts = [t.methods.bkash, t.methods.nagad, t.methods.rocket];
+  const payouts = [t.methods.bkash, t.methods.rocket];
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">

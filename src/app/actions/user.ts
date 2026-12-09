@@ -85,7 +85,7 @@ export async function submitProofAction(_prev: FormState, formData: FormData): P
   return { ok: true, at: Date.now(), message: t.proofs.success(f.taka(cashback)) };
 }
 
-/** Withdrawal to bKash / Nagad / Rocket — minimum ৳500, paid after admin approval. */
+/** Withdrawal to bKash / Rocket — minimum ৳500, paid after admin approval. */
 export async function requestWithdrawalAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser("/dashboard/withdraw");
   const { t, f } = await getI18n();

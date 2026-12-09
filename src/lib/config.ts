@@ -15,14 +15,13 @@ export const DEFAULT_ADMIN_PASSWORD = "";
 export const SESSION_COOKIE = "awn_session";
 export const SESSION_DAYS = 30;
 
-/** Bangladesh only: amounts in Taka, payouts via bKash / Nagad / Rocket. */
+/** Bangladesh only: amounts in Taka, payouts via bKash / Rocket. */
 export const MIN_WITHDRAWAL = 500;
 /** Members receive half of the affiliate commission (5% commission → 2.5% cashback). */
 export const MEMBER_SHARE = 0.5;
 
 export const PAYOUT_METHODS = [
   { id: "bkash", pattern: /^01[3-9]\d{8}$/ },
-  { id: "nagad", pattern: /^01[3-9]\d{8}$/ },
   { id: "rocket", pattern: /^01[3-9]\d{8}\d?$/ },
 ] as const;
 export type PayoutMethodId = (typeof PAYOUT_METHODS)[number]["id"];

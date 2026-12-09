@@ -143,7 +143,7 @@ export default async function HomePage() {
         <h2 className="max-w-xl text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">{t.home.withdrawTitle(min)}</h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-700 sm:text-base">{t.home.withdrawBody}</p>
         <ul className="mt-5 flex flex-wrap gap-2">
-          {[t.methods.bkash, t.methods.nagad, t.methods.rocket].map((m) => (
+          {[t.methods.bkash, t.methods.rocket].map((m) => (
             <li key={m} className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand-800 shadow-sm ring-1 ring-brand-200">
               {m}
             </li>

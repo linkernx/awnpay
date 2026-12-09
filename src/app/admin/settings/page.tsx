@@ -82,7 +82,7 @@ export default async function AdminSettingsPage() {
             <div className="flex justify-between gap-4">
               <dt className="text-slate-500">{s.payouts}</dt>
               <dd className="font-semibold">
-                {t.methods.bkash} · {t.methods.nagad} · {t.methods.rocket}
+                {t.methods.bkash} · {t.methods.rocket}
               </dd>
             </div>
           </dl>

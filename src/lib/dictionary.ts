@@ -24,8 +24,8 @@ const DICTIONARY = {
   meta: {
     title: s("AwnPay Cashback — cashback on FabriLife & Daraz in Bangladesh", "AwnPay ক্যাশব্যাক — বাংলাদেশে FabriLife ও Daraz-এ ক্যাশব্যাক"),
     description: s(
-      "Buy through AwnPay, submit your order proof and get cashback to bKash, Nagad or Rocket after delivery.",
-      "AwnPay-এর মাধ্যমে কিনুন, অর্ডারের প্রমাণ জমা দিন এবং ডেলিভারির পর বিকাশ, নগদ বা রকেটে ক্যাশব্যাক পান।",
+      "Buy through AwnPay, submit your order proof and get cashback to bKash or Rocket after delivery.",
+      "AwnPay-এর মাধ্যমে কিনুন, অর্ডারের প্রমাণ জমা দিন এবং ডেলিভারির পর বিকাশ বা রকেটে ক্যাশব্যাক পান।",
     ),
   },
   nav: {
@@ -52,8 +52,8 @@ const DICTIONARY = {
     categoriesNav: s("Deal categories", "ডিল ক্যাটাগরি"),
     helpNav: s("Help", "সহায়তা"),
     strip: fn(
-      (min: string) => `Bangladesh only · Prices in Taka (৳) · Cashback paid to bKash, Nagad & Rocket · Withdraw from ${min}`,
-      (min: string) => `শুধু বাংলাদেশ · দাম টাকায় (৳) · ক্যাশব্যাক বিকাশ, নগদ ও রকেটে · ${min} থেকে উত্তোলন`,
+      (min: string) => `Bangladesh only · Prices in Taka (৳) · Cashback paid to bKash & Rocket · Withdraw from ${min}`,
+      (min: string) => `শুধু বাংলাদেশ · দাম টাকায় (৳) · ক্যাশব্যাক বিকাশ ও রকেটে · ${min} থেকে উত্তোলন`,
     ),
   },
   cat: {
@@ -95,7 +95,6 @@ const DICTIONARY = {
   },
   methods: {
     bkash: s("bKash", "বিকাশ"),
-    nagad: s("Nagad", "নগদ"),
     rocket: s("Rocket", "রকেট"),
   },
   home: {
@@ -103,8 +102,8 @@ const DICTIONARY = {
     title1: s("Shop FabriLife & Daraz.", "FabriLife ও Daraz-এ কেনাকাটা করুন।"),
     title2: s("Get cashback in bKash.", "ক্যাশব্যাক পান বিকাশে।"),
     subtitle: s(
-      "Buy through AwnPay and submit your order proof. Once your order is delivered and not returned, your cashback is added to your wallet — withdraw it to bKash, Nagad or Rocket.",
-      "AwnPay-এর মাধ্যমে কিনুন এবং অর্ডারের প্রমাণ জমা দিন। অর্ডার ডেলিভারি হলে এবং ফেরত না দিলে ক্যাশব্যাক আপনার ওয়ালেটে যোগ হবে — তুলুন বিকাশ, নগদ বা রকেটে।",
+      "Buy through AwnPay and submit your order proof. Once your order is delivered and not returned, your cashback is added to your wallet — withdraw it to bKash or Rocket.",
+      "AwnPay-এর মাধ্যমে কিনুন এবং অর্ডারের প্রমাণ জমা দিন। অর্ডার ডেলিভারি হলে এবং ফেরত না দিলে ক্যাশব্যাক আপনার ওয়ালেটে যোগ হবে — তুলুন বিকাশ বা রকেটে।",
     ),
     ctaDeals: s("Browse deals", "ডিল দেখুন"),
     ctaJoin: s("Join free", "ফ্রি যোগ দিন"),
@@ -135,8 +134,8 @@ const DICTIONARY = {
     seeSavings: s("See biggest savings", "বড় ছাড়ের ডিল দেখুন"),
     withdrawTitle: fn((a: string) => `Withdraw from ${a}`, (a: string) => `${a} থেকে টাকা তুলুন`),
     withdrawBody: s(
-      "Cashback is confirmed after delivery (if the order isn't returned) and paid to bKash, Nagad or Rocket after admin approval.",
-      "ডেলিভারির পর (অর্ডার ফেরত না দিলে) ক্যাশব্যাক নিশ্চিত হয় এবং অ্যাডমিন অনুমোদনের পর বিকাশ, নগদ বা রকেটে পাঠানো হয়।",
+      "Cashback is confirmed after delivery (if the order isn't returned) and paid to bKash or Rocket after admin approval.",
+      "ডেলিভারির পর (অর্ডার ফেরত না দিলে) ক্যাশব্যাক নিশ্চিত হয় এবং অ্যাডমিন অনুমোদনের পর বিকাশ বা রকেটে পাঠানো হয়।",
     ),
     sideBalance: s("Your available balance", "আপনার উত্তোলনযোগ্য ব্যালেন্স"),
     sideJoinTitle: s("Join AwnPay free", "ফ্রি AwnPay-এ যোগ দিন"),
@@ -158,7 +157,7 @@ const DICTIONARY = {
     rule1: s("2.5% cashback — half of our 5% commission", "২.৫% ক্যাশব্যাক — আমাদের ৫% কমিশনের অর্ধেক"),
     rule2: s("Confirmed after delivery, if not returned", "ডেলিভারির পর নিশ্চিত, ফেরত না দিলে"),
     rule3: fn((amount: string) => `Minimum withdrawal ${amount}`, (amount: string) => `সর্বনিম্ন উত্তোলন ${amount}`),
-    rule4: s("Paid to bKash, Nagad or Rocket", "বিকাশ, নগদ বা রকেটে পেমেন্ট"),
+    rule4: s("Paid to bKash or Rocket", "বিকাশ বা রকেটে পেমেন্ট"),
     howTitle: s("How it works", "কীভাবে কাজ করে"),
     step1Title: s("Tap “Buy & earn”", "“কিনুন ও আয় করুন” চাপুন"),
     step1Body: s("Open a deal and tap the button — the store opens through our affiliate link.", "ডিলের বাটনে চাপুন — আমাদের অ্যাফিলিয়েট লিংক দিয়ে স্টোর খুলবে।"),
@@ -250,8 +249,8 @@ const DICTIONARY = {
     rule1: s("You get half of the affiliate commission — a 5% commission means 2.5% cashback.", "আপনি অ্যাফিলিয়েট কমিশনের অর্ধেক পান — ৫% কমিশন মানে ২.৫% ক্যাশব্যাক।"),
     rule2: s("Cashback is confirmed only after your order is delivered and not returned.", "অর্ডার ডেলিভারি হওয়ার পর এবং ফেরত না দিলেই ক্যাশব্যাক নিশ্চিত হয়।"),
     rule3: s(
-      "Approved cashback goes to your AwnPay wallet and is paid to bKash, Nagad or Rocket after admin approval.",
-      "অনুমোদিত ক্যাশব্যাক আপনার AwnPay ওয়ালেটে যোগ হয় এবং অ্যাডমিন অনুমোদনের পর বিকাশ, নগদ বা রকেটে পাঠানো হয়।",
+      "Approved cashback goes to your AwnPay wallet and is paid to bKash or Rocket after admin approval.",
+      "অনুমোদিত ক্যাশব্যাক আপনার AwnPay ওয়ালেটে যোগ হয় এবং অ্যাডমিন অনুমোদনের পর বিকাশ বা রকেটে পাঠানো হয়।",
     ),
     rule4: fn((a: string) => `Minimum withdrawal is ${a}.`, (a: string) => `সর্বনিম্ন উত্তোলন ${a}।`),
     rule5: s(
@@ -261,8 +260,8 @@ const DICTIONARY = {
     faqTitle: s("Questions", "প্রশ্নোত্তর"),
     q0: s("What is AwnPay?", "AwnPay কী?"),
     a0: s(
-      "AwnPay is a cashback website for shoppers in Bangladesh. Shop at FabriLife or Daraz through AwnPay, submit your order proof, and get half of our affiliate commission back as cashback — paid in real money to bKash, Nagad or Rocket.",
-      "AwnPay বাংলাদেশের ক্রেতাদের জন্য একটি ক্যাশব্যাক ওয়েবসাইট। AwnPay-এর মাধ্যমে FabriLife বা Daraz-এ কিনুন, অর্ডারের প্রমাণ জমা দিন, আর আমাদের অ্যাফিলিয়েট কমিশনের অর্ধেক ক্যাশব্যাক হিসেবে পান — আসল টাকা বিকাশ, নগদ বা রকেটে।",
+      "AwnPay is a cashback website for shoppers in Bangladesh. Shop at FabriLife or Daraz through AwnPay, submit your order proof, and get half of our affiliate commission back as cashback — paid in real money to bKash or Rocket.",
+      "AwnPay বাংলাদেশের ক্রেতাদের জন্য একটি ক্যাশব্যাক ওয়েবসাইট। AwnPay-এর মাধ্যমে FabriLife বা Daraz-এ কিনুন, অর্ডারের প্রমাণ জমা দিন, আর আমাদের অ্যাফিলিয়েট কমিশনের অর্ধেক ক্যাশব্যাক হিসেবে পান — আসল টাকা বিকাশ বা রকেটে।",
     ),
     q1: s("How much cashback will I get?", "কত ক্যাশব্যাক পাব?"),
     a1: fn(
@@ -276,8 +275,8 @@ const DICTIONARY = {
     ),
     q3: s("How do I withdraw?", "কীভাবে টাকা তুলব?"),
     a3: fn(
-      (a: string) => `In your wallet, choose bKash, Nagad or Rocket, enter your number and an amount of ${a} or more.`,
-      (a: string) => `ওয়ালেট থেকে বিকাশ, নগদ বা রকেট বেছে নিন, নম্বর দিন এবং ${a} বা তার বেশি পরিমাণ লিখুন।`,
+      (a: string) => `In your wallet, choose bKash or Rocket, enter your number and an amount of ${a} or more.`,
+      (a: string) => `ওয়ালেট থেকে বিকাশ বা রকেট বেছে নিন, নম্বর দিন এবং ${a} বা তার বেশি পরিমাণ লিখুন।`,
     ),
     q4: s("Why was my proof rejected?", "আমার প্রমাণ কেন বাতিল হলো?"),
     a4: s(
@@ -309,7 +308,7 @@ const DICTIONARY = {
     resetDone: s("Your password has been changed. Log in with your new password.", "পাসওয়ার্ড পরিবর্তন হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগ ইন করুন।"),
     sideTitle: s("Shop through AwnPay. Get cashback in Taka.", "AwnPay-এর মাধ্যমে কিনুন। ক্যাশব্যাক পান টাকায়।"),
     side1: s("Free to join", "যোগ দেওয়া সম্পূর্ণ ফ্রি"),
-    side2: s("Cashback paid to bKash, Nagad or Rocket", "বিকাশ, নগদ বা রকেটে ক্যাশব্যাক"),
+    side2: s("Cashback paid to bKash or Rocket", "বিকাশ বা রকেটে ক্যাশব্যাক"),
     side3: s("Clear rule: paid after delivery", "স্পষ্ট নিয়ম: ডেলিভারির পর পেমেন্ট"),
     errors: {
       emailPassword: s("Enter your email and password.", "ইমেইল ও পাসওয়ার্ড লিখুন।"),
@@ -383,7 +382,7 @@ const DICTIONARY = {
     earnedHint: s("Approved after delivery", "ডেলিভারির পর অনুমোদিত"),
     withdrawn: s("Withdrawn", "উত্তোলিত"),
     inProcess: fn((a: string) => `${a} being processed`, (a: string) => `${a} প্রক্রিয়াধীন`),
-    sentToWallet: s("Paid to your bKash / Nagad / Rocket", "আপনার বিকাশ / নগদ / রকেটে পাঠানো"),
+    sentToWallet: s("Paid to your bKash / Rocket", "আপনার বিকাশ / রকেটে পাঠানো"),
     withdrawBtn: s("Withdraw", "টাকা তুলুন"),
     minNote: fn((a: string) => `Minimum withdrawal ${a}`, (a: string) => `সর্বনিম্ন উত্তোলন ${a}`),
     ready: s("Ready to withdraw", "উত্তোলনের জন্য প্রস্তুত"),
@@ -451,7 +450,7 @@ const DICTIONARY = {
     method: s("Payout method", "পেমেন্ট মাধ্যম"),
     amount: s("Amount (৳)", "পরিমাণ (৳)"),
     number: s("Account number", "অ্যাকাউন্ট নম্বর"),
-    numberHint: s("Personal bKash / Nagad number (11 digits) or Rocket number (11–12 digits).", "ব্যক্তিগত বিকাশ / নগদ নম্বর (১১ সংখ্যা) অথবা রকেট নম্বর (১১–১২ সংখ্যা)।"),
+    numberHint: s("Personal bKash number (11 digits) or Rocket number (11–12 digits).", "ব্যক্তিগত বিকাশ নম্বর (১১ সংখ্যা) অথবা রকেট নম্বর (১১–১২ সংখ্যা)।"),
     submit: s("Request withdrawal", "উত্তোলনের অনুরোধ করুন"),
     submitting: s("Requesting…", "অনুরোধ পাঠানো হচ্ছে…"),
     success: fn(
@@ -467,7 +466,7 @@ const DICTIONARY = {
     ref: fn((r: string) => `TrxID: ${r}`, (r: string) => `TrxID: ${r}`),
     processed: fn((d: string) => `Processed ${d}`, (d: string) => `প্রক্রিয়া সম্পন্ন ${d}`),
     errors: {
-      method: s("Choose bKash, Nagad or Rocket.", "বিকাশ, নগদ বা রকেট বেছে নিন।"),
+      method: s("Choose bKash or Rocket.", "বিকাশ বা রকেট বেছে নিন।"),
       amount: s("Enter the amount in whole Taka.", "পরিমাণ পূর্ণ টাকায় লিখুন।"),
       min: fn((a: string) => `The minimum withdrawal is ${a}.`, (a: string) => `সর্বনিম্ন উত্তোলন ${a}।`),
       number: fn((m: string) => `Enter a valid ${m} number.`, (m: string) => `সঠিক ${m} নম্বর লিখুন।`),
@@ -733,8 +732,8 @@ const DICTIONARY = {
   },
   footer: {
     about: s(
-      "Cashback on FabriLife and Daraz for shoppers in Bangladesh. Paid to bKash, Nagad or Rocket.",
-      "বাংলাদেশের ক্রেতাদের জন্য FabriLife ও Daraz-এ ক্যাশব্যাক। পেমেন্ট বিকাশ, নগদ বা রকেটে।",
+      "Cashback on FabriLife and Daraz for shoppers in Bangladesh. Paid to bKash or Rocket.",
+      "বাংলাদেশের ক্রেতাদের জন্য FabriLife ও Daraz-এ ক্যাশব্যাক। পেমেন্ট বিকাশ বা রকেটে।",
     ),
     explore: s("Explore", "ঘুরে দেখুন"),
     account: s("Your account", "আপনার অ্যাকাউন্ট"),
