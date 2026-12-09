@@ -73,7 +73,7 @@ export default async function HomePage() {
     .map((c) => byId.get(c.sampleId))
     .filter((p): p is ProductRow => Boolean(p))
     .slice(0, 4);
-  const top = [...catalogue].sort((a, b) => discountPct(b.price, b.oldPrice) - discountPct(a.price, a.oldPrice))[0] ?? null;
+  const top = [...catalogue].sort((a, b) => (discountPct(b.price, b.oldPrice) ?? 0) - (discountPct(a.price, a.oldPrice) ?? 0))[0] ?? null;
   const topOff = top ? discountPct(top.price, top.oldPrice) : null;
   const heroPhoto = showcase[0] ?? null;
 
@@ -192,7 +192,7 @@ export default async function HomePage() {
   /* ---------------- ticker (real message, repeated for the marquee) ---------------- */
   const fabrilife = storesList.find((s) => s.dealCount > 0 && s.commissionPercent !== null) ?? null;
   const tickerSegments = [
-    fabrilife ? t.stores.shopLine(fabrilife.name, f.pct(fabrilife.commissionPercent * MEMBER_SHARE)) : null,
+    fabrilife && fabrilife.commissionPercent !== null ? t.stores.shopLine(fabrilife.name, f.pct(fabrilife.commissionPercent * MEMBER_SHARE)) : null,
     t.home.rule3(min),
     t.home.rule4,
   ].filter((s): s is string => Boolean(s));
